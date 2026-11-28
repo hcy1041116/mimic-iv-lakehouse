@@ -24,6 +24,8 @@
 | `TIMESTAMP_NTZ`、`try_cast` | 都可以用：`silver.admission` 的時間欄位是 `TimestampNTZType`，275 筆、warn 20 筆，和本機一樣 | 實測（2026-11-27） |
 | Git folder 裡的 notebook 被自動改寫 | 執行時 Databricks 會拿掉 notebook 最後的換行，並在 `pyproject.toml` 寫入 `[tool.databricks.environment] environment_version = '6'`，所以 repo 裡的檔案就存成這個樣子（LESSONS 2026-11-27）。改完之後再執行，Git 視窗顯示 0 個修改 | 實測（2026-11-27） |
 | serverless 環境版本 | 6 | 實測（2026-11-27，Databricks 自己寫進 `pyproject.toml` 的值） |
+| 整條管線連跑兩次 | `notebooks/run_pipeline` 跑兩次，`ops.row_count` 累積 12 列，全部 `true`，和本機一樣 | 實測（2026-11-29） |
+| Lineage | Catalog Explorer 會自動畫出表和表之間的關係（silver → gold，經過哪本 notebook），但不會顯示欄位怎麼算出來的，例如 `admission_count` 的定義要看 SQL | 實測（2026-11-29） |
 | 自己的雲端儲存體、外部位置 | 不支援「自訂 workspace 儲存位置」。外部位置限制頁沒提，大概練不到 | 前半原文有寫，後半是我的推論 |
 | 用途 | 只能非商業用途；作品集不算商業用途 | 前半原文有寫，後半是我的推論 |
 | 帳號 | 長期不用可能被刪，沒有 SLA | 原文有寫 |
