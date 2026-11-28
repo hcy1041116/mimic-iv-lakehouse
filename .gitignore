@@ -19,3 +19,6 @@ CLAUDE.md
 docs/agents/
 docs/specs/
 docs/background.md
+
+# 逐行講解教材的工具資料夾（擷取、暫存執行、產出頁面），不進版控
+docs/walkthrough_tools/
