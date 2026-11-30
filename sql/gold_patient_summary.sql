@@ -1,6 +1,6 @@
 -- gold.patient_summary：每位病人住了幾次院（HCY 實作）
 --
--- 可以用的表（程式會先把 Silver 表註冊成 temp view，課程第 37 課教的那種）：
+-- 可以用的表（程式會先把 Silver 表註冊成 temp view：只在這次 Spark session 裡有效的表名，指向一個 DataFrame）：
 --   silver_patient    一位病人一列：subject_id, gender, anchor_age, anchor_year, anchor_year_group,
 --                     dod, marital_status, race, language, _batch_id
 --   silver_admission  一次住院一列：subject_id, hadm_id, admittime, dischtime, ...（還有其他欄位）

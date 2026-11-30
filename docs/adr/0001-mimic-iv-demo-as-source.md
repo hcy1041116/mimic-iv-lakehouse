@@ -25,5 +25,5 @@
   - Silver 依版本 MERGE，Gold 全量重建
 
   細節見 `~/projects/fhir-lakehouse/docs/adr/` 和它的 `GLOSSARY.md`。前身的 0002（Synthea 產資料）和 0009（匯出模擬器）不再適用。
-- **平台用 Databricks Free Edition，不用 Azure Databricks。** Azure Databricks 是課程用的平台，但會持續產生費用；Free Edition 做得到這個專案要的事，限制見 [databricks-free-edition.md](../databricks-free-edition.md)。代價是課程裡「自己的儲存體加外部位置」的做法，在 Free Edition 上大概練不到。之後可以花一天把同一份程式部署到 Azure，做完就刪掉整個 resource group。
+- **平台用 Databricks Free Edition，不用 Azure Databricks。** Azure Databricks 會持續產生費用；Free Edition 做得到這個專案要的事，限制見 [databricks-free-edition.md](../databricks-free-edition.md)。代價是「自己的雲端儲存體加外部位置」的做法，在 Free Edition 上大概練不到。之後可以花一天把同一份程式部署到 Azure，做完就刪掉整個 resource group。
 - **開發在本機，驗收在 Free Edition。** 平常用 pytest 加本機 Spark。Free Edition 的對外網路只能連少數信任的網域，所以資料從本機上傳到 Volume。
