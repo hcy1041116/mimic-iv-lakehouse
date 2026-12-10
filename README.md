@@ -6,6 +6,8 @@
 
 ## 管線
 
+下面是簡圖。完整的設計（架構圖、每一層的契約、資料模型、品質控制、執行流程）見 [docs/design.md](docs/design.md)。
+
 ```
 PhysioNet 下載的 CSV（patients、admissions）
   │
@@ -92,6 +94,7 @@ ops.row_count：每次執行、每一層的筆數核對，有一項對不上就�
 
 ## 設計決定和紀錄
 
+- [docs/design.md](docs/design.md)：設計文件，架構和資料流的圖、每一層的契約、品質控制
 - [ADR-0001](docs/adr/0001-mimic-iv-demo-as-source.md)：資料來源用 MIMIC-IV 展示版的醫院資料表
 - [ADR-0002](docs/adr/0002-logical-table-names-and-env-config.md)：邏輯表名加各環境的設定，換平台只多一份設定
 - [ADR-0003](docs/adr/0003-timestamp-ntz-and-utc-session.md)：時間存成 `TIMESTAMP_NTZ`，session 時區固定 UTC
