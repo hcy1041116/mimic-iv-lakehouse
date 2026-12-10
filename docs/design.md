@@ -57,17 +57,14 @@ flowchart TB
 ## 3. 資料流
 
 ```mermaid
-flowchart TB
-  p["patients.csv.gz<br/>100 行 + 表頭"] --> bp["bronze.patients<br/>100 列"]
-  a["admissions.csv.gz<br/>275 行 + 表頭"] --> ba["bronze.admissions<br/>275 列"]
-  ba --> qa{{"住院規則 5 條"}}
-  bp --> qp{{"病人規則 4 條"}}
-  qa -->|"通過 275（含 warn 20）"| sa["silver.admission<br/>275 列"]
-  qa -->|"warn 20、error 0"| rj[("quality.reject<br/>20 筆")]
+flowchart LR
+  p["patients.csv.gz<br/>100 行 + 表頭"] --> bp["bronze.patients<br/>100 列"] --> qp{{"病人規則 4 條<br/>error 0"}}
   qp -->|"通過 100"| sp["silver.patient<br/>100 列"]
-  qp -.->|"error 0"| rj
-  sa -->|"每位病人 admittime 最晚的那次住院"| sp
-  sp --> gs["gold.patient_summary<br/>100 列，住院次數加總 275"]
+  a["admissions.csv.gz<br/>275 行 + 表頭"] --> ba["bronze.admissions<br/>275 列"] --> qa{{"住院規則 5 條<br/>error 0、warn 20"}}
+  qa -->|"通過 275（含 warn 20）"| sa["silver.admission<br/>275 列"]
+  qa -->|"warn 20"| rj[("quality.reject<br/>20 筆")]
+  sa -->|"最後一次住院"| sp
+  sp --> gs["gold.patient_summary<br/>100 列<br/>住院次數加總 275"]
   sa --> gs
 ```
 
